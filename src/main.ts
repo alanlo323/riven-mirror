@@ -1,7 +1,7 @@
 import { createApp as createVueApp, type App as VueApp } from "vue";
 
 // 全局组件
-import draggable from "vuedraggable";
+import draggable from "@/components/SortableBlock.vue";
 import qrcode from "@/components/QRCode";
 import WfIcon from "./components/WfIcon.vue";
 import Tip from "./components/Tip.vue";
