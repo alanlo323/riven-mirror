@@ -25,8 +25,14 @@ export class WeaponTag {
   private _set: Set<string>;
   mainTag: MainTag;
   constructor(init?: string[]) {
-    this._set = new Set(init || []);
-    this.mainTag = MainTag[init.find(v => v != "Primary" && v != "Robotic Weapon")];
+    const tags = init || [];
+    this._set = new Set(tags);
+    // Weapon exports spell these without the hyphen. The enum and mod filters use the hyphenated form.
+    if (this._set.has("Archgun")) this._set.add("Arch-Gun");
+    if (this._set.has("Archmelee")) this._set.add("Arch-Melee");
+    const raw = tags.find(v => v != "Primary" && v != "Robotic Weapon");
+    const canonical = raw === "Archgun" ? "Arch-Gun" : raw === "Archmelee" ? "Arch-Melee" : raw;
+    this.mainTag = MainTag[canonical];
   }
   has(...tags: string[]) {
     return tags.every(v => {
