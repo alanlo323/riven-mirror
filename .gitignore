@@ -30,5 +30,10 @@ pb
 #Electron-builder output
 /dist_electron
 
+# Wrangler local state
+.wrangler/
+.dev.vars
+.dev.vars.*
+
 # mig
 scripts/
